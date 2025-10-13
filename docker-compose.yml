@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: bookhub-mysql
+    environment:
+      MYSQL_DATABASE: bookhub
+      MYSQL_USER: bookhub
+      MYSQL_PASSWORD: bookhub
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 12

@@ -1,0 +1,26 @@
+spring:
+  # DB (varsayılan dev ayarı)
+  datasource:
+    url: jdbc:mysql://localhost:3306/bookhub?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: bookhub
+    password: bookhub
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate      # (şimdilik şema doğrulama/oluşturma yok)
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true     # (bir sonraki adımda migration ekleyip açacağız)
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
