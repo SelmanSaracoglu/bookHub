@@ -5,6 +5,7 @@ import com.bookhub.catalog.repo.BookRepository;
 import com.bookhub.catalog.web.dto.BookUpdateRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -35,5 +36,13 @@ public class BookService {
         b.setPrice(req.getPrice());
         b.setPages(req.getPages());
         return repo.save(b);
+    }
+
+    public void delete(Long id) {
+        if (!repo.existsById(id)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.NOT_FOUND, "Book not found");
+        }
+        repo.deleteById(id); // FK varsa GlobalExceptionHandler 409 döndürecek
     }
 }

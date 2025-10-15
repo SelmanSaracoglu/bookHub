@@ -48,5 +48,11 @@ public class BookController {
         return BookMapper.toResponse(saved);
     }
 
+    @DeleteMapping("/{id}")
+    public org.springframework.http.ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return org.springframework.http.ResponseEntity.noContent().build(); // 204
+    }
+
 
 }
