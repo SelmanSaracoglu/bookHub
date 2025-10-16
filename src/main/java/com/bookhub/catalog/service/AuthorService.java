@@ -3,6 +3,7 @@ package com.bookhub.catalog.service;
 import com.bookhub.catalog.domain.Author;
 import com.bookhub.catalog.repo.AuthorRepository;
 import com.bookhub.catalog.web.dto.AuthorCreateRequest;
+import com.bookhub.catalog.web.dto.AuthorUpdateRequest;
 import com.bookhub.catalog.web.mapper.AuthorMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,4 +27,22 @@ public class AuthorService {
         Author entity = AuthorMapper.toEntity(req);
         return repo.save(entity);
     }
+
+    public Author update(Long id, AuthorUpdateRequest req){
+        Author a = get(id);
+        a.setName(req.getName());
+        a.setBio(req.getBio());
+        a.setBirthDate(req.getBirthDate());
+        return repo.save(a);
+    }
+
+    public void delete(Long id) {
+        if (!repo.existsById(id)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.NOT_FOUND, "Author not found");
+        }
+        repo.deleteById(id);
+    }
+
+
 }

@@ -4,6 +4,7 @@ import com.bookhub.catalog.domain.Author;
 import com.bookhub.catalog.service.AuthorService;
 import com.bookhub.catalog.web.dto.AuthorCreateRequest;
 import com.bookhub.catalog.web.dto.AuthorResponse;
+import com.bookhub.catalog.web.dto.AuthorUpdateRequest;
 import com.bookhub.catalog.web.mapper.AuthorMapper;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -38,6 +39,22 @@ public class AuthorController {
                 .created(URI.create("/api/v1/authors/" + saved.getId()))
                 .body(body);
     }
+
+    @PutMapping("/{id}")
+    public AuthorResponse update(@PathVariable Long id, @Valid @RequestBody AuthorUpdateRequest req){
+        var saved = service.update(id, req);
+        return AuthorMapper.toResponse(saved);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+
+
+    
 
 
 }
